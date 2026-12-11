@@ -5,7 +5,9 @@
 CI runs the CPU tests against HF transformers and compiles the engine for NVIDIA (nvcc) and AMD
 (hipcc) on every commit.
 
-An LLM inference engine I wrote from scratch in HIP. On one RTX 2080 Ti it runs Llama, Qwen and
+An LLM inference engine in HIP with no vendor libraries in the hot path. I built it with heavy help
+from AI coding tools: I designed it and ran and checked every benchmark, and I'm now rewriting the
+kernels by hand to learn them in depth. On one RTX 2080 Ti it runs Llama, Qwen and
 TinyLlama models in fp16 **5–47 % faster than llama.cpp at batch-1 decode** (128-token context;
 3–43 % at 1,024), and its outputs match Hugging Face transformers (WikiText-2 perplexity within
 0.01 %). On an A100 it is 10–27 % faster than llama.cpp and 23–31 % faster than vLLM at batch-1
@@ -34,9 +36,9 @@ Hardware:
   RTX A6000 (Ampere, sm_86); and A100-SXM4-40GB (Ampere, sm_80, on Google Colab). The dense-model
   kernel tests pass on all three; the MoE kernel tests have run on the 2080 Ti only. The int8,
   speculative-decoding and eviction code has run on the 2080 Ti and the A6000.
-- **AMD support:** Because this project was built in HIP, it has full AMD support, and compiles
-  properly. However, I had no available AMD GPUs and the cloud solutions available were either at
-  capacity or too expensive.
+- **AMD:** It compiles for AMD with `hipcc` (checked in CI on every commit), but I haven't been able
+  to test it on AMD hardware yet: I had no AMD GPU, and the cloud options were at capacity or too
+  expensive.
 
 ### Thermal throttling
 

@@ -666,7 +666,7 @@ PAGE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hipinfer results</title>
-<meta name="description" content="Benchmarks and correctness results for hipinfer, an LLM inference engine written from scratch in HIP.">
+<meta name="description" content="Benchmarks and correctness results for hipinfer, an LLM inference engine in HIP with no vendor libraries in the hot path.">
 <style>
 :root {
   color-scheme: light;
@@ -732,10 +732,10 @@ footer { margin-top: 48px; font-size: 12px; color: var(--muted); }
 <body>
 <main>
 <h1>hipinfer</h1>
-<div class="lede">An LLM inference engine written from scratch in HIP: tensor-core GEMMs, fused GEMV / RMSNorm / RoPE
+<div class="lede">An LLM inference engine in HIP, built with heavy help from AI coding tools: tensor-core GEMMs, fused GEMV / RMSNorm / RoPE
 kernels, FlashAttention-style attention, a graph-captured decode loop, tensor parallelism across GPUs, int8 weights,
 speculative decoding and KV-cache eviction scoring. One source
-tree builds with <code>nvcc</code> for NVIDIA and <code>hipcc</code> for AMD. These are its measured results.</div>
+tree builds with <code>nvcc</code> for NVIDIA and <code>hipcc</code> for AMD. I designed it and ran every benchmark, and I'm now rewriting the kernels by hand to learn them in depth. These are its measured results.</div>
 <div class="links"><a href="%%REPO%%">Source on GitHub</a><a href="%%REPO%%#readme">README</a>
 <a href="%%REPO%%/blob/main/results/SUMMARY.md">All tables (SUMMARY.md)</a><a href="%%REPO%%/tree/main/results">Raw results</a></div>
 

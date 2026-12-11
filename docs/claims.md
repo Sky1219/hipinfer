@@ -180,7 +180,7 @@ in an interview without saying so.
 
 Each line below is backed by the sections above and can be defended number by number.
 
-- **Engine:** "Wrote an LLM inference engine from scratch in HIP: hand-written GEMV, tensor-core GEMM,
+- **Engine:** "Built an LLM inference engine in HIP with AI coding tools: GEMV, tensor-core GEMM,
   FlashAttention-style prefill and split-K decode attention, and a CUDA/HIP-graph decode loop. Tested on
   NVIDIA RTX 2080 Ti and RTX A6000. The AMD build (MI200/MI300/RDNA3) compiles but has not been run
   on AMD hardware."
